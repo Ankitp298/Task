@@ -1,0 +1,30 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow rounded w-75 m-auto p-4">
+        <h2 class="card-title text-center text-success mb-3">{{ v_blog.title }}</h2>
+
+        {% if v_blog.image %}
+            <div class="text-center mb-3">
+                <img src="{{ v_blog.image.url }}" class="rounded-circle shadow-sm" height="60" width="60" alt="{{ v_blog.title }}">
+            </div>
+            {% else %}
+                    <img src=" " class="rounded-circle shadow-sm" height="60" width="60" alt="{{ v_blog.title }}">
+        {% endif %}
+        
+
+        <p class="text-muted"><strong>Author:</strong> {{ v_blog.author }}</p>
+        <p class="mt-3">{{ v_blog.content }}</p>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'update_blog' v_blog.id %}" class="btn btn-warning">Edit</a>
+            <form method="POST" action="{% url 'delete_blog' v_blog.id %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+            {% comment %} <a href="{% url 'home' %}" class="btn btn-secondary">Back</a> {% endcomment %}
+        </div>
+    </div>
+</div>
+{% endblock content %}

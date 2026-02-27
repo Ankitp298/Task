@@ -1,0 +1,45 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <!-- Profile Card -->
+    <div class="card shadow rounded p-4 mb-5">
+        <div class="d-flex align-items-center flex-wrap">
+            {% if profile.avatar %}
+                <img src="{{ profile.avatar.url }}" class="rounded-circle me-4 mb-3 mb-md-0" width="120" height="120" alt="Avatar">
+            {% else %}
+                <div class="rounded-circle bg-secondary me-4 mb-3 mb-md-0" style="width:120px; height:120px;"></div>
+            {% endif %}
+            <div class="flex-grow-1">
+                <h3 class="text-primary mb-1">{{ request.user.username }}</h3>
+                <p class="mb-1"><strong>Email:</strong> {{ request.user.email }}</p>
+                <p class="mb-0"><strong>Bio:</strong> {{ profile.bio|default:"No bio added." }}</p>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-4 d-flex gap-3 flex-wrap">
+            <a href="{% url 'update_profile' %}" class="btn btn-success fw-bold px-4 py-2 rounded">Edit Profile</a>
+            <a href="{% url 'delete_profile' %}" class="btn btn-danger fw-bold px-4 py-2 rounded">Delete Profile</a>
+        </div>
+    </div>
+</div>
+
+<style>
+.btn-success:hover, .btn-danger:hover, .btn-warning:hover, .btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    transition: 0.3s;
+}
+.text-truncate {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Show max 3 lines */
+    -webkit-box-orient: vertical;
+}
+.card-title {
+    font-weight: 600;
+}
+</style>
+{% endblock %}
